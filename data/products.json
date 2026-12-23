@@ -1,0 +1,65 @@
+[
+  {
+    "id": "pour-over",
+    "name": "Pour-over de gres",
+    "price": 42,
+    "image": "/images/product-pour-over.jpg",
+    "summary": "Gotero de gres esmaltado, hecho a mano."
+  },
+  {
+    "id": "linen-throw",
+    "name": "Manta de lino",
+    "price": 88,
+    "image": "/images/product-linen-throw.jpg",
+    "summary": "Lino lavado, caída suave, color arena."
+  },
+  {
+    "id": "brass-lamp",
+    "name": "Lámpara de latón",
+    "price": 126,
+    "image": "/images/product-brass-lamp.jpg",
+    "summary": "Brazo articulado y pantalla de lino."
+  },
+  {
+    "id": "leather-tote",
+    "name": "Tote de cuero",
+    "price": 154,
+    "image": "/images/product-leather-tote.jpg",
+    "summary": "Cuero cognac, costura vista, asas largas."
+  },
+  {
+    "id": "stoneware-mugs",
+    "name": "Tazas de gres",
+    "price": 48,
+    "image": "/images/product-stoneware-mugs.jpg",
+    "summary": "Juego de cuatro tazas moteadas."
+  },
+  {
+    "id": "wool-beanie",
+    "name": "Gorro de merino",
+    "price": 36,
+    "image": "/images/product-wool-beanie.jpg",
+    "summary": "Merino fino, punto cerrado, color carbón."
+  },
+  {
+    "id": "glass-carafe",
+    "name": "Jarra de vidrio",
+    "price": 34,
+    "image": "/images/product-glass-carafe.jpg",
+    "summary": "Vidrio soplado y tapón de roble."
+  },
+  {
+    "id": "oak-tray",
+    "name": "Bandeja de roble",
+    "price": 58,
+    "image": "/images/product-oak-tray.jpg",
+    "summary": "Roble macizo con asas redondeadas."
+  },
+  {
+    "id": "wool-slippers",
+    "name": "Pantuflas de lana",
+    "price": 64,
+    "image": "/images/product-wool-slippers.jpg",
+    "summary": "Lana sin teñir, suela de fieltro."
+  }
+]

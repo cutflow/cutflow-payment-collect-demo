@@ -1,0 +1,12 @@
+{
+  "name": "cutflow-shop-payment-collect-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo ecommerce that charges with Cutflow payment collect",
+  "scripts": {
+    "start": "node --env-file=.env server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
