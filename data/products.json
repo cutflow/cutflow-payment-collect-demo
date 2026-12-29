@@ -1,65 +1,83 @@
 [
   {
     "id": "pour-over",
-    "name": "Pour-over de gres",
+    "name": "Stoneware pour-over",
+    "nameEs": "Pour-over de gres",
     "price": 42,
     "image": "/images/product-pour-over.jpg",
-    "summary": "Gotero de gres esmaltado, hecho a mano."
+    "summary": "Glazed stoneware dripper, handmade.",
+    "summaryEs": "Gotero de gres esmaltado, hecho a mano."
   },
   {
     "id": "linen-throw",
-    "name": "Manta de lino",
+    "name": "Linen throw",
+    "nameEs": "Manta de lino",
     "price": 88,
     "image": "/images/product-linen-throw.jpg",
-    "summary": "Lino lavado, caída suave, color arena."
+    "summary": "Washed linen, soft drape, sand color.",
+    "summaryEs": "Lino lavado, caída suave, color arena."
   },
   {
     "id": "brass-lamp",
-    "name": "Lámpara de latón",
+    "name": "Brass lamp",
+    "nameEs": "Lámpara de latón",
     "price": 126,
     "image": "/images/product-brass-lamp.jpg",
-    "summary": "Brazo articulado y pantalla de lino."
+    "summary": "Articulated arm and linen shade.",
+    "summaryEs": "Brazo articulado y pantalla de lino."
   },
   {
     "id": "leather-tote",
-    "name": "Tote de cuero",
+    "name": "Leather tote",
+    "nameEs": "Tote de cuero",
     "price": 154,
     "image": "/images/product-leather-tote.jpg",
-    "summary": "Cuero cognac, costura vista, asas largas."
+    "summary": "Cognac leather, visible stitching, long handles.",
+    "summaryEs": "Cuero cognac, costura vista, asas largas."
   },
   {
     "id": "stoneware-mugs",
-    "name": "Tazas de gres",
+    "name": "Stoneware mugs",
+    "nameEs": "Tazas de gres",
     "price": 48,
     "image": "/images/product-stoneware-mugs.jpg",
-    "summary": "Juego de cuatro tazas moteadas."
+    "summary": "Set of four speckled mugs.",
+    "summaryEs": "Juego de cuatro tazas moteadas."
   },
   {
     "id": "wool-beanie",
-    "name": "Gorro de merino",
+    "name": "Merino beanie",
+    "nameEs": "Gorro de merino",
     "price": 36,
     "image": "/images/product-wool-beanie.jpg",
-    "summary": "Merino fino, punto cerrado, color carbón."
+    "summary": "Fine merino, tight knit, charcoal color.",
+    "summaryEs": "Merino fino, punto cerrado, color carbón."
   },
   {
     "id": "glass-carafe",
-    "name": "Jarra de vidrio",
+    "name": "Glass carafe",
+    "nameEs": "Jarra de vidrio",
     "price": 34,
     "image": "/images/product-glass-carafe.jpg",
-    "summary": "Vidrio soplado y tapón de roble."
+    "summary": "Blown glass and oak stopper.",
+    "summaryEs": "Vidrio soplado y tapón de roble."
   },
   {
     "id": "oak-tray",
-    "name": "Bandeja de roble",
+    "name": "Oak tray",
+    "nameEs": "Bandeja de roble",
     "price": 58,
     "image": "/images/product-oak-tray.jpg",
-    "summary": "Roble macizo con asas redondeadas."
+    "summary": "Solid oak with rounded handles.",
+    "summaryEs": "Roble macizo con asas redondeadas."
   },
   {
     "id": "wool-slippers",
-    "name": "Pantuflas de lana",
+    "name": "Wool slippers",
+    "nameEs": "Pantuflas de lana",
     "price": 64,
     "image": "/images/product-wool-slippers.jpg",
-    "summary": "Lana sin teñir, suela de fieltro."
+    "summary": "Undyed wool, felt sole.",
+    "summaryEs": "Lana sin teñir, suela de fieltro."
   }
 ]

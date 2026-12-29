@@ -172,7 +172,29 @@ h3 {
 
 .top-end {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: 16px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.lang-switch button {
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.lang-switch button:hover,
+.lang-switch button.is-active {
+  color: var(--accent);
 }
 
 .cart-link {

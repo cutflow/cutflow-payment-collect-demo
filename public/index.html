@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cutflow Shop · objetos para la casa</title>
+  <title data-i18n="titleHome">Cutflow Shop · objects for the home</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,11 +15,15 @@
     <div class="wrap top-inner">
       <a class="brand" href="/">Cutflow Shop</a>
       <nav class="nav">
-        <a href="/#catalogo">Catálogo</a>
-        <a href="/#taller">Taller</a>
+        <a href="/#catalogo" data-i18n="navCatalog">Catalog</a>
+        <a href="/#taller" data-i18n="navWorkshop">Workshop</a>
       </nav>
       <div class="top-end">
-        <a class="cart-link" href="/cart.html">Carrito <span class="badge" data-cart-count>0</span></a>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="language">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <a class="cart-link" href="/cart.html"><span data-i18n="cart">Cart</span> <span class="badge" data-cart-count>0</span></a>
       </div>
     </div>
   </header>
@@ -27,36 +31,36 @@
   <main class="wrap">
     <section class="hero">
       <div class="hero-copy">
-        <p class="kicker">Colección de invierno</p>
-        <h1>Objetos quietos para una casa con luz.</h1>
-        <p class="lead">Gres, lino, latón y lana. Piezas hechas a mano para acompañar el día a día.</p>
+        <p class="kicker" data-i18n="heroKicker">Winter collection</p>
+        <h1 data-i18n="heroTitle">Quiet objects for a house with light.</h1>
+        <p class="lead" data-i18n="heroLead">Stoneware, linen, brass, and wool. Handmade pieces for everyday life.</p>
         <div class="actions">
-          <a class="btn" href="/#catalogo">Ver catálogo</a>
-          <a class="text-btn" href="/#taller">Conoce el taller</a>
+          <a class="btn" href="/#catalogo" data-i18n="viewCatalog">View catalog</a>
+          <a class="text-btn" href="/#taller" data-i18n="meetWorkshop">Meet the workshop</a>
         </div>
       </div>
       <figure class="hero-media">
-        <img src="/images/hero-living.jpg" alt="Sala luminosa con sofá de lino y mesa de roble">
+        <img src="/images/hero-living.jpg" alt="Bright living room with a linen sofa and oak table" data-i18n-alt="heroAlt">
       </figure>
     </section>
 
     <section class="catalog" id="catalogo">
       <div class="section-head">
         <div>
-          <p class="kicker">Catálogo</p>
-          <h2>Nueve piezas para el día a día.</h2>
+          <p class="kicker" data-i18n="catalogKicker">Catalog</p>
+          <h2 data-i18n="catalogTitle">Nine pieces for everyday life.</h2>
         </div>
-        <p class="lead">Materiales nobles, formas sencillas y pocas unidades de cada pieza.</p>
+        <p class="lead" data-i18n="catalogLead">Fine materials, simple forms, and few units of each piece.</p>
       </div>
       <div class="grid" data-products></div>
     </section>
 
     <section class="story" id="taller">
-      <img src="/images/story-workshop.jpg" alt="Mesa de taller con piezas de cerámica">
+      <img src="/images/story-workshop.jpg" alt="Workshop table with ceramic pieces" data-i18n-alt="workshopAlt">
       <div class="story-copy">
-        <p class="kicker">El taller</p>
-        <h2>Hecho despacio.</h2>
-        <p class="lead">Trabajamos con pequeños talleres que tornean, tejen y pulen cada pieza a mano. Por eso ninguna sale igual a otra: el tono, la veta y la textura cambian un poco en cada una.</p>
+        <p class="kicker" data-i18n="workshopKicker">The workshop</p>
+        <h2 data-i18n="workshopTitle">Made slowly.</h2>
+        <p class="lead" data-i18n="workshopLead">We work with small workshops that turn, weave, and polish each piece by hand. That is why no two come out the same: the tone, grain, and texture change a little on each one.</p>
       </div>
     </section>
   </main>
@@ -65,12 +69,12 @@
     <div class="wrap foot-inner">
       <div>
         <a class="brand" href="/">Cutflow Shop</a>
-        <p>Objetos para la casa, hechos a mano.</p>
+        <p data-i18n="footerTagline">Objects for the home, made by hand.</p>
       </div>
       <nav class="foot-nav">
-        <a href="/#catalogo">Catálogo</a>
-        <a href="/#taller">Taller</a>
-        <a href="/cart.html">Carrito</a>
+        <a href="/#catalogo" data-i18n="navCatalog">Catalog</a>
+        <a href="/#taller" data-i18n="navWorkshop">Workshop</a>
+        <a href="/cart.html" data-i18n="cart">Cart</a>
       </nav>
     </div>
     <div class="wrap foot-base">© 2026 Cutflow Shop</div>

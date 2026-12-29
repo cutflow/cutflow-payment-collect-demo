@@ -42,6 +42,19 @@ const MIME = {
   '.webp': 'image/webp',
 };
 
+const MESSAGES = {
+  en: {
+    missingAccessKey: 'Missing CUTFLOW_ACCESS_KEY on the server',
+    cutflowUnreachable: 'Could not connect to Cutflow',
+    invalidAccessKey: 'The Cutflow access key is not valid',
+  },
+  es: {
+    missingAccessKey: 'Falta CUTFLOW_ACCESS_KEY en el servidor',
+    cutflowUnreachable: 'No se pudo conectar con Cutflow',
+    invalidAccessKey: 'El access key de Cutflow no es válido',
+  },
+};
+
 let writeQueue = Promise.resolve();
 
 function money(value) {
@@ -155,9 +168,22 @@ function serveStatic(req, res, urlPath) {
   });
 }
 
-async function cutflow(method, apiPath, body) {
+function requestLang(req) {
+  return String(req.headers['accept-language'] || '')
+    .toLowerCase()
+    .startsWith('es')
+    ? 'es'
+    : 'en';
+}
+
+function shopMessage(lang, key) {
+  return (MESSAGES[lang] || MESSAGES.en)[key];
+}
+
+async function cutflow(method, apiPath, body, lang) {
+  const locale = lang === 'es' ? 'es' : 'en';
   if (!ACCESS_KEY) {
-    const error = new Error('Falta CUTFLOW_ACCESS_KEY en el servidor');
+    const error = new Error(shopMessage(locale, 'missingAccessKey'));
     error.status = 500;
     throw error;
   }
@@ -172,7 +198,7 @@ async function cutflow(method, apiPath, body) {
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch (ex) {
-    const error = new Error('No se pudo conectar con Cutflow');
+    const error = new Error(shopMessage(locale, 'cutflowUnreachable'));
     error.status = 502;
     error.details = ex.cause?.code || ex.message;
     throw error;
@@ -188,7 +214,7 @@ async function cutflow(method, apiPath, body) {
     const fallback = data?.message || 'Cutflow request failed';
     const message =
       response.status === 401
-        ? 'El access key de Cutflow no es válido'
+        ? shopMessage(locale, 'invalidAccessKey')
         : fallback;
     const error = new Error(message);
     error.status = response.status;
@@ -315,7 +341,7 @@ function applyLink(order, link) {
   order.updatedAt = new Date().toISOString();
 }
 
-async function refreshOrder(order) {
+async function refreshOrder(order, lang) {
   if (!order.paymentCode || order.status === 'paid' || order.status === 'cancelled') {
     return order;
   }
@@ -323,6 +349,8 @@ async function refreshOrder(order) {
     const link = await cutflow(
       'GET',
       `/payment-collect/requests/${encodeURIComponent(order.paymentCode)}`,
+      undefined,
+      lang,
     );
     const previous = order.status;
     applyLink(order, link);
@@ -366,6 +394,8 @@ function validSignature(rawBody, header) {
 }
 
 async function handleApi(req, res, url) {
+  const lang = requestLang(req);
+
   if (req.method === 'GET' && url.pathname === '/api/config') {
     sendJson(res, 200, {taxRate, currency});
     return;
@@ -416,11 +446,16 @@ async function handleApi(req, res, url) {
       updatedAt: new Date().toISOString(),
     };
     try {
-      const link = await cutflow('POST', '/payment-collect/requests', {
-        amount: order.amount,
-        tax: order.tax,
-        context: order.id,
-      });
+      const link = await cutflow(
+        'POST',
+        '/payment-collect/requests',
+        {
+          amount: order.amount,
+          tax: order.tax,
+          context: order.id,
+        },
+        lang,
+      );
       order.paymentCode = link.paymentCode;
       order.checkoutUrl = link.url;
       applyLink(order, link);
@@ -442,7 +477,7 @@ async function handleApi(req, res, url) {
       sendJson(res, 404, {message: 'order not found'});
       return;
     }
-    sendJson(res, 200, publicOrder(await refreshOrder(order)));
+    sendJson(res, 200, publicOrder(await refreshOrder(order, lang)));
     return;
   }
 
@@ -465,6 +500,8 @@ async function handleApi(req, res, url) {
       const link = await cutflow(
         'POST',
         `/payment-collect/requests/${encodeURIComponent(order.paymentCode)}/cancel`,
+        undefined,
+        lang,
       );
       applyLink(order, link);
       await saveOrder(order);
