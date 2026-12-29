@@ -220,17 +220,38 @@ async function registerHooks() {
     );
     return;
   }
+  const webhookUrl = `${PUBLIC_BASE_URL}/webhooks/cutflow`;
+  const callbackUrl = `${PUBLIC_BASE_URL}/paid`;
+  let hooks = null;
   try {
-    await cutflow('POST', '/payment-collect/hooks', {
-      type: 'webhook',
-      url: `${PUBLIC_BASE_URL}/webhooks/cutflow`,
-      secret: WEBHOOK_SECRET || undefined,
-    });
-    await cutflow('POST', '/payment-collect/hooks', {
-      type: 'callback',
-      url: `${PUBLIC_BASE_URL}/paid`,
-    });
-    console.log('Registered Cutflow webhook and callback');
+    const listed = await cutflow('GET', '/payment-collect/hooks');
+    hooks = Array.isArray(listed?.hooks) ? listed.hooks : [];
+  } catch (ex) {
+    console.error('Could not list Cutflow hooks', ex.details || ex.message);
+  }
+  const hasHook = (type, url) =>
+    Array.isArray(hooks) &&
+    hooks.some((hook) => hook.type === type && hook.url === url);
+  try {
+    if (hasHook('webhook', webhookUrl)) {
+      console.log('Cutflow webhook already registered');
+    } else {
+      await cutflow('POST', '/payment-collect/hooks', {
+        type: 'webhook',
+        url: webhookUrl,
+        secret: WEBHOOK_SECRET || undefined,
+      });
+      console.log('Registered Cutflow webhook');
+    }
+    if (hasHook('callback', callbackUrl)) {
+      console.log('Cutflow callback already registered');
+    } else {
+      await cutflow('POST', '/payment-collect/hooks', {
+        type: 'callback',
+        url: callbackUrl,
+      });
+      console.log('Registered Cutflow callback');
+    }
   } catch (ex) {
     console.error('Could not register Cutflow hooks', ex.details || ex.message);
   }
