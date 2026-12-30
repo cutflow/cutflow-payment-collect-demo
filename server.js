@@ -250,7 +250,7 @@ async function registerHooks() {
   const callbackUrl = `${PUBLIC_BASE_URL}/paid`;
   let hooks = null;
   try {
-    const listed = await cutflow('GET', '/payment-collect/hooks');
+    const listed = await cutflow('GET', '/integrations/hooks');
     hooks = Array.isArray(listed?.hooks) ? listed.hooks : [];
   } catch (ex) {
     console.error('Could not list Cutflow hooks', ex.details || ex.message);
@@ -262,7 +262,7 @@ async function registerHooks() {
     if (hasHook('webhook', webhookUrl)) {
       console.log('Cutflow webhook already registered');
     } else {
-      await cutflow('POST', '/payment-collect/hooks', {
+      await cutflow('POST', '/integrations/hooks', {
         type: 'webhook',
         url: webhookUrl,
         secret: WEBHOOK_SECRET || undefined,
@@ -272,7 +272,7 @@ async function registerHooks() {
     if (hasHook('callback', callbackUrl)) {
       console.log('Cutflow callback already registered');
     } else {
-      await cutflow('POST', '/payment-collect/hooks', {
+      await cutflow('POST', '/integrations/hooks', {
         type: 'callback',
         url: callbackUrl,
       });
